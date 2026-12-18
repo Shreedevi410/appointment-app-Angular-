@@ -2,7 +2,7 @@
 {{appointments}} -->
 
 <div>
-    <input [value]="newAppointmentTitle" (input)="newAppointmentTitle = $any($event.target).value" placeholder="Appointment date">
+    <input [(ngModel)] = "newAppointmentTitle" placeholder="Appointment date">
     <input placeholder="Appointment description">
-    <button>Add</button>
+    <button (click) = "addAppointment()">Add</button>
 </div>
