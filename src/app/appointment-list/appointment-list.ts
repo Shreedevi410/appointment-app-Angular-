@@ -10,7 +10,11 @@ import {FormsModule} from '@angular/forms';
 })
 export class AppointmentList {
   newAppointmentTitle: string = '';
-  newAppointmentDate: string = ''
+  newAppointmentDate: Date = new Date();
   appointment :string = "Take your appointment on time";
-  appointments: Appointment[] = [];
+  appointments: Appointment[] = []
+
+  addAppointment() {
+    alert(this.newAppointmentTitle + " " + this.newAppointmentDate);
+}
 }

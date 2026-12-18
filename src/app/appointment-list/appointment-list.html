@@ -2,7 +2,8 @@
 {{appointments}} -->
 
 <div>
-    <input [(ngModel)] = "newAppointmentTitle" placeholder="Appointment date">
-    <input placeholder="Appointment description">
+    <input  [(ngModel)] = "newAppointmentTitle" placeholder="Appointment description">
+    <input [(ngModel)] = "newAppointmentDate" placeholder="Appointment date">
+    
     <button (click) = "addAppointment()">Add</button>
 </div>
