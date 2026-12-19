@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import {Appointment} from '../models/appointment';
 import {FormsModule} from '@angular/forms';
 import { DatePipe, NgForOf } from '@angular/common';
+import {onInit} from '@angular/core';
 
 @Component({
   selector: 'app-appointment-list',
@@ -9,11 +10,18 @@ import { DatePipe, NgForOf } from '@angular/common';
   templateUrl: './appointment-list.html',
   styleUrl: './appointment-list.css',
 })
-export class AppointmentList {
+export class AppointmentList implements onInit {
+ 
   newAppointmentTitle: string = '';
   newAppointmentDate: Date = new Date();
   appointment :string = "Take your appointment on time";
   appointments: Appointment[] = []
+   ngOnInit() :void  {
+    let storedAppointments = localStorage.getItem('appointments');
+    if (storedAppointments) {
+      this.appointments = JSON.parse(storedAppointments);
+    }
+  }
 
   addAppointment() {
     if(this.newAppointmentTitle.trim().length && this.newAppointmentDate) {
