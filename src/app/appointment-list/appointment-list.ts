@@ -16,6 +16,17 @@ export class AppointmentList {
   appointments: Appointment[] = []
 
   addAppointment() {
+    if(this.newAppointmentTitle.trim().length && this.newAppointmentDate) {
+      const newAppointment: Appointment = {
+        id: this.appointments.length + 1,
+        name: this.newAppointmentTitle,
+        date: this.newAppointmentDate,
+        time: this.newAppointmentDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+      };
+      this.appointments.push(newAppointment);
+      this.newAppointmentTitle = '';
+      this.newAppointmentDate = new Date();
+    }
     
 }
 }
