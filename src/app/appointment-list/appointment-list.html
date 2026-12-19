@@ -10,5 +10,7 @@
         <li *ngFor="let appointment of appointments">
             {{appointment.id}} {{appointment.name}} {{appointment.date | date:'dd/MM/yyyy'}}
         </li>
+        
     </ul>
+    <button (click) = "deleteAppointment">Delete</button>
 </div>
